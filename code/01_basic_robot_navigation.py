@@ -32,7 +32,32 @@ while np.linalg.norm(robot_final_position - robot_position) > step_size:
 
 # Convert trajectory into an array
 
+# Convert trajectory into an array
+
 robot_position = robot_final_position.copy()
 r_history.append(robot_position.copy())
+print(r_history)
+
+r_history = np.array(r_history)
+x_positions = r_history[:, 0]
+y_positions = r_history[:, 1]
+
+plt.figure(figsize=(8, 6))
+
+plt.plot(x_positions, y_positions, marker='o', label='Robot Path')
+
+plt.scatter(0, 0, color='green', label='Start',zorder=3)
+plt.scatter(10, 8, color='red', label='Goal',zorder=3)
+
+
+plt.xlabel("X Position")
+plt.ylabel("Y Position")
+
+plt.title("Robot Navigation Trajectory")
+
+plt.legend()
+plt.grid(True)
+
+plt.show()
 
 
