@@ -1,0 +1,56 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from google.colab import drive
+
+# drive.mount('/content/drive')
+
+# Load previous notebook data
+r_history = np.load('/content/drive/MyDrive/r_history.npy')
+
+# Extract X and Y coordinates
+x_positions = r_history[:, 0]
+y_positions = r_history[:, 1]
+
+# Robot starting position
+robot_position = np.array([0.0, 0.0])
+
+# Goal position
+robot_final_position = np.array([10.0, 8.0])
+
+# Obstacle position
+obstacle_position = np.array([5.0, 4.0])
+
+# Obstacle radius
+obstacle_radius = 1.0
+
+from matplotlib.patches import Circle
+
+plt.figure(figsize=(8, 6))
+
+plt.plot(x_positions, y_positions,
+         color='blue', label='Robot Path')
+
+plt.scatter(0, 0, color='green', s=100, label='Start')
+plt.scatter(10, 8, color='red', s=100, label='Goal')
+
+# Draw obstacle
+obstacle = Circle(
+    obstacle_position,
+    obstacle_radius,
+    color='gray',
+    label='Obstacle'
+)
+
+plt.gca().add_patch(obstacle)
+
+plt.xlabel("X Position")
+plt.ylabel("Y Position")
+plt.title("Robot Navigation with Obstacle")
+
+plt.legend()
+plt.grid(True)
+plt.axis('equal')
+plt.show()
+
+print("Shape:", r_history.shape)
+print("First 5 positions:\n", r_history[:5])
