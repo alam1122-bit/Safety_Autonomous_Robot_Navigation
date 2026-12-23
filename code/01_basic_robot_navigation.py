@@ -61,3 +61,9 @@ plt.grid(True)
 plt.show()
 
 
+import os
+from google.colab import drive
+drive.mount('/content/drive')
+np.save('/content/r_history.npy', r_history)
+
+print(os.path.exists('/content/r_history.npy'))
