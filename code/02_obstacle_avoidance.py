@@ -71,3 +71,8 @@ collision = distances <= obstacle_radius
 
 print("Collision:", collision)
 
+# Positions where collision occurred
+collision_positions = r_history[collision]
+
+# Positions where no collision occurred
+safe_positions = r_history[~collision]
