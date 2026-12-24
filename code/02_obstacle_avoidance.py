@@ -122,3 +122,91 @@ plt.legend()
 plt.grid(True)
 plt.axis('equal')
 plt.show()
+
+
+
+
+
+safety_margin = 0.5
+
+safe_distance = obstacle_radius + safety_margin
+unsafe = (distances > obstacle_radius) & (distances <= safe_distance)
+
+safe = distances > safe_distance
+
+# Extract positions
+collision_positions = r_history[collision]
+unsafe_positions = r_history[unsafe]
+safe_positions = r_history[safe]
+plt.figure(figsize=(8, 6))
+
+plt.plot(
+    x_positions,
+    y_positions,
+    color='blue',
+    alpha=0.5,
+    label='Robot Path'
+)
+
+# Safe positions
+plt.scatter(
+    safe_positions[:, 0],
+    safe_positions[:, 1],
+    color='green',
+    s=30,
+    label='Safe Positions'
+)
+
+# Safety zone violation
+plt.scatter(
+    unsafe_positions[:, 0],
+    unsafe_positions[:, 1],
+    color='orange',
+    s=40,
+    label='Unsafe Positions'
+)
+
+# Collision positions
+plt.scatter(
+    collision_positions[:, 0],
+    collision_positions[:, 1],
+    color='red',
+    s=40,
+    label='Collision Positions'
+)
+
+# Draw actual obstacle
+obstacle = Circle(
+    obstacle_position,
+    obstacle_radius,
+    color='gray',
+    alpha=0.5,
+    label='Obstacle'
+)
+
+plt.gca().add_patch(obstacle)
+
+# Draw safety boundary
+safety_boundary = Circle(
+    obstacle_position,
+    safe_distance,
+    fill=False,
+    color='orange',
+    linestyle='--',
+    linewidth=2,
+    label='Safety Boundary (1.5)'
+)
+
+plt.gca().add_patch(safety_boundary)
+
+plt.scatter(0, 0, color='black', s=100, label='Start')
+plt.scatter(10, 8, color='purple', s=100, label='Goal')
+
+plt.xlabel("X Position")
+plt.ylabel("Y Position")
+plt.title("Robot Navigation: Collision and Safety Distance")
+
+plt.legend()
+plt.grid(True)
+plt.axis('equal')
+plt.show()
