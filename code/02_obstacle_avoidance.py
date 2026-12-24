@@ -76,3 +76,49 @@ collision_positions = r_history[collision]
 
 # Positions where no collision occurred
 safe_positions = r_history[~collision]
+
+
+
+plt.figure(figsize=(8, 6))
+
+# Safe positions
+plt.scatter(
+    safe_positions[:, 0],
+    safe_positions[:, 1],
+    color='green',
+    s=30,
+    label='Safe Positions'
+)
+
+# Collision positions
+plt.scatter(
+    collision_positions[:, 0],
+    collision_positions[:, 1],
+    color='red',
+    s=40,
+    label='Collision Positions'
+)
+
+# Obstacle
+obstacle = Circle(
+    obstacle_position,
+    obstacle_radius,
+    color='gray',
+    alpha=0.4,
+    label='Obstacle'
+)
+
+plt.gca().add_patch(obstacle)
+
+# Start and Goal
+plt.scatter(0, 0, color='blue', s=100, label='Start')
+plt.scatter(10, 8, color='orange', s=100, label='Goal')
+
+plt.xlabel("X Position")
+plt.ylabel("Y Position")
+plt.title("Safe and Collision Positions")
+
+plt.legend()
+plt.grid(True)
+plt.axis('equal')
+plt.show()
