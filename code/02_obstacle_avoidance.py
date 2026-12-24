@@ -52,5 +52,22 @@ plt.grid(True)
 plt.axis('equal')
 plt.show()
 
-print("Shape:", r_history.shape)
-print("First 5 positions:\n", r_history[:5])
+distances = np.linalg.norm(
+    r_history - obstacle_position,
+    axis=1
+)
+
+# print("Distances:", distances)
+min_distance = np.min(distances) # min value
+
+min_index = np.argmin(distances) # index of min value
+
+closest_position = r_history[min_index]
+
+print("Minimum distance:", min_distance)
+print("Closest position:", closest_position)
+
+collision = distances <= obstacle_radius
+
+print("Collision:", collision)
+
